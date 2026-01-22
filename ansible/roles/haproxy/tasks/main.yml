@@ -1,0 +1,27 @@
+---
+- name: Update apt cache
+  apt:
+    update_cache: yes
+  become: yes
+
+- name: Install HAProxy
+  apt:
+    name: haproxy
+    state: present
+  become: yes
+
+- name: Copy HAProxy configuration
+  template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    owner: root
+    group: root
+    mode: 0644
+  become: yes
+
+- name: Ensure HAProxy is running and enabled
+  service:
+    name: haproxy
+    state: started
+    enabled: yes
+  become: yes
